@@ -13,6 +13,11 @@ CORS_ORIGINS = [
     if origin.strip()
 ]
 
+# ===== Google 登入與我們自己發的 token =====
+GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "").strip()
+JWT_SECRET = os.getenv("JWT_SECRET", "").strip()
+JWT_EXPIRES_SECONDS = int(os.getenv("JWT_EXPIRES_SECONDS", "3600") or 3600)
+
 # ===== 生成模型 =====
 # LLM_PROVIDER：openai（試用版預設）或 openrouter（之後切換用，只要改這一行並填好金鑰）
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "openai").strip().lower()

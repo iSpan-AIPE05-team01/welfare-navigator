@@ -7,7 +7,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import config
-from app.routers import chat
+from app.routers import auth, chat
 
 app = FastAPI(title="福利導航 API", version="0.2.0-trial")
 
@@ -19,6 +19,7 @@ app.add_middleware(
 )
 
 app.include_router(chat.router)
+app.include_router(auth.router)
 
 
 @app.get("/api/health", tags=["system"])

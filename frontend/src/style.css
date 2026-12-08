@@ -67,3 +67,7 @@
 .sources a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .sources small { display: block; color: var(--muted); line-height: 1.7; }
 .text-button:disabled { opacity: .4; cursor: not-allowed; }
+/* ===== Google 登入後的使用者資訊 ===== */
+.user-chip { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
+.user-chip img { width: 30px; height: 30px; border-radius: 50%; }
+.login-error { color: #8a2c2c; }

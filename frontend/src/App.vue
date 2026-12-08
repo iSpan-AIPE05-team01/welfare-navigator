@@ -1,9 +1,54 @@
 <script setup lang="ts">
-import { ref, computed, nextTick } from 'vue'
-import type { ChatMode, ChatSource, ChatTurn } from './types/api'
+import { ref, computed, nextTick, onMounted } from 'vue'
+import type { AuthUser, ChatMode, ChatSource, ChatTurn } from './types/api'
 import { sendChat } from './services/chatService'
+import { loadGoogleScript, loginWithGoogle } from './services/authService'
 const input = ref(''), selected = ref('全部'), large = ref(false)
 const showLoginNotice = ref(false)
+
+// ===== Google 登入 =====
+// token 只放在記憶體：重新整理就登出。要不要存進瀏覽器，等組內決定（合約待決問題 #4）
+const user = ref<AuthUser | null>(null)
+const accessToken = ref<string | null>(null)
+const googleReady = ref(false), loggingIn = ref(false)
+const loginMessage = ref('')
+const googleButton = ref<HTMLElement | null>(null)
+
+async function handleCredential(credential: string) {
+  loggingIn.value = true
+  loginMessage.value = ''
+  try {
+    const res = await loginWithGoogle(credential)
+    user.value = res.user
+    accessToken.value = res.access_token
+  } catch (error) {
+    loginMessage.value = error instanceof Error ? error.message : '登入失敗，請稍後再試'
+  } finally {
+    loggingIn.value = false
+  }
+}
+function logout() {
+  user.value = null
+  accessToken.value = null
+  window.google?.accounts.id.disableAutoSelect()
+}
+onMounted(async () => {
+  const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID
+  if (!clientId) return // 沒設定就維持原本的「尚未開放」按鈕
+  try {
+    await loadGoogleScript()
+    window.google!.accounts.id.initialize({ client_id: clientId, callback: r => handleCredential(r.credential) })
+    googleReady.value = true
+    await nextTick()
+    if (googleButton.value) {
+      window.google!.accounts.id.renderButton(googleButton.value, {
+        type: 'standard', theme: 'outline', size: 'large', shape: 'pill', text: 'signin_with', locale: 'zh-TW',
+      })
+    }
+  } catch (error) {
+    loginMessage.value = error instanceof Error ? error.message : 'Google 登入元件載入失敗'
+  }
+})
 type UiMessage = { role: 'user' | 'assistant'; text: string; sources?: ChatSource[]; error?: boolean }
 const messages = ref<UiMessage[]>([])
 const field = ref<HTMLTextAreaElement | null>(null)
@@ -61,7 +106,14 @@ function clearChat() { messages.value = [] }
       {{ large ? '標準字體' : 'Aa 大字體' }}
     </button>
     <div class="google-login">
+      <div v-if="user" class="user-chip">
+        <img v-if="user.picture_url" :src="user.picture_url" alt="" referrerpolicy="no-referrer">
+        <span>{{ user.name || user.email }}</span>
+        <button class="text-button" type="button" @click="logout">登出</button>
+      </div>
+      <div v-show="googleReady && !user" ref="googleButton" :aria-busy="loggingIn"></div>
       <button
+        v-if="!googleReady && !user"
         class="google-login-button"
         type="button"
         :aria-expanded="showLoginNotice"
@@ -70,7 +122,9 @@ function clearChat() { messages.value = [] }
         @keydown.esc="showLoginNotice = false"
       >使用 Google 帳號登入</button>
       <div id="google-login-notice" role="status">
-        <p v-if="showLoginNotice" class="login-notice">Google 登入尚未開放，目前可以直接探索福利資源。</p>
+        <p v-if="loggingIn" class="login-notice">登入中…</p>
+        <p v-else-if="loginMessage" class="login-notice login-error">{{ loginMessage }}</p>
+        <p v-else-if="showLoginNotice && !googleReady" class="login-notice">Google 登入尚未開放，目前可以直接探索福利資源。</p>
       </div>
     </div>
   </div>
