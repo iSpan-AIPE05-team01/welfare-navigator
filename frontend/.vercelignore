@@ -1,0 +1,4 @@
+# 部署時不上傳本機環境變數檔；線上版的值設在 Vercel 專案設定
+.env
+.env.*
+!.env.example

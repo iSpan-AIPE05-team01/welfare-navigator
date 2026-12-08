@@ -1,0 +1,8 @@
+# 部署時不上傳：機密檔、本機虛擬環境、測試與快取
+.env
+.env.*
+!.env.example
+.venv/
+tests/
+__pycache__/
+.pytest_cache/

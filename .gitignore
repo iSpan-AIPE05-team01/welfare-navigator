@@ -37,3 +37,6 @@ logs/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# ===== Vercel CLI 本機連結設定 =====
+.vercel/
