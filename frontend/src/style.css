@@ -52,3 +52,26 @@
   .header-actions { flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
   .google-login-button { padding: 8px 11px; font-size: 12px; }
 }
+/* ===== 聊天試用版：模式切換、狀態、來源 ===== */
+.mode-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+.mode-switch { display: inline-flex; padding: 3px; border-radius: 999px; background: #f5f6ef; }
+.mode-switch button { padding: 6px 14px; border-radius: 999px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; }
+.mode-switch button.active { background: #272c27; color: #fff; }
+.mode-switch button:disabled { opacity: .6; cursor: not-allowed; }
+.mode-hint { flex: 1; min-width: 200px; margin: 0; font-size: 11px; line-height: 1.7; color: var(--muted); }
+.trial-notice { margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; background: #fffbe1; color: #5d5a2a; font-size: 11px; line-height: 1.7; }
+.messages { max-height: 440px; }
+.messages .bubble { margin: 0 0 10px; padding: 12px 15px; border-radius: 12px; background: #f6f8fa; font-size: 13px; line-height: 1.8; }
+.messages .bubble p { margin: 0; padding: 0; border-radius: 0; background: none; }
+.messages .bubble.error { background: #fdf0ef; color: #8a2c2c; }
+.messages .loading { color: #737650; }
+.tag { display: inline-block; margin-left: 8px; padding: 0 7px; border-radius: 5px; background: #eef1f5; color: var(--muted); font-size: 10px; font-weight: 600; }
+.tag-error { background: #f8dcda; color: #8a2c2c; }
+.sources { margin: 10px 0 0; padding-top: 10px; border-top: 1px dashed #dfe2d6; }
+.sources li { gap: 8px; margin-bottom: 8px; font-size: 12px; }
+.sources li > span { display: inline; width: auto; height: auto; background: none; color: #737650; font-size: 11px; }
+.sources a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.sources small { display: block; color: var(--muted); line-height: 1.7; }
+.messages .bubble .no-source { margin-top: 6px; color: #8a8e86; font-size: 11px; }
+.chat-actions { display: flex; justify-content: flex-end; gap: 14px; }
+.text-button:disabled { opacity: .4; cursor: not-allowed; }

@@ -1,4 +1,4 @@
-// API 合約的前端型別。來源：docs/api-contract.md（草稿 v0.1）
+// API 合約的前端型別。來源：docs/api-contract.md（草稿 v0.2）
 // 改這裡之前，先改合約文件並取得全組同意。欄位一律 snake_case，與後端相同。
 
 export type TopicId = 'housing' | 'parenting' | 'elderly' | 'work'
@@ -29,6 +29,9 @@ export interface ValidationErrorItem {
 
 export type ChatRole = 'user' | 'assistant'
 
+/** 試用比較用：baseline = 無 RAG，rag = 先檢索再回答（省略時預設 rag） */
+export type ChatMode = 'baseline' | 'rag'
+
 export interface ChatTurn {
   role: ChatRole
   content: string
@@ -40,6 +43,7 @@ export interface ChatRequest {
   /** 最多最近 10 則；後端不儲存對話 */
   history?: ChatTurn[]
   topic_id?: TopicId
+  mode?: ChatMode
 }
 
 export interface ChatSource {
